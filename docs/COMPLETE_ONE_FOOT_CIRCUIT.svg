@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1250" viewBox="0 0 1000 1250" role="img" aria-labelledby="title desc">
+  <title id="title">Complete GaitSense circuit for one foot, without ADS1115</title>
+  <desc id="desc">Battery through switch into boost VIN; boost five volt output into ESP 5V. MPU6050 connects to ESP 3V3, ground, GPIO6 SDA and GPIO5 SCL. Four FSR dividers connect to GPIO0, GPIO1, GPIO3 and GPIO4, with two ten-kilo-ohm resistors per FSR.</desc>
+  <style>
+    .bg { fill: #ffffff; }
+    .ink { fill: #17212b; font-family: Arial, Helvetica, sans-serif; font-size: 20px; }
+    .small { fill: #34495e; font-family: Arial, Helvetica, sans-serif; font-size: 17px; }
+    .heading { fill: #17212b; font-family: Arial, Helvetica, sans-serif; font-size: 25px; font-weight: 600; }
+    .section { fill: #17212b; font-family: Arial, Helvetica, sans-serif; font-size: 22px; font-weight: 600; }
+    .box { fill: #f3f7fa; stroke: #17212b; stroke-width: 2; }
+    .part { fill: #ffffff; stroke: #17212b; stroke-width: 2; }
+    .wire { fill: none; stroke: #17212b; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .power { stroke: #bd432e; }
+    .ground { stroke: #286591; }
+    .signal { stroke: #257347; }
+    .node { fill: #17212b; }
+    .rule { stroke: #ccd6df; stroke-width: 2; }
+  </style>
+  <rect class="bg" width="1000" height="1250"/>
+  <text class="heading" x="40" y="45">GAIT INSOLE — COMPLETE CIRCUIT FOR ONE FOOT</text>
+  <text class="small" x="40" y="75">No ADS1115 · repeat this entire assembly for the other foot</text>
+
+  <text class="section" x="40" y="120">1. Battery power (connect only after USB testing)</text>
+  <rect class="box" x="40" y="150" width="190" height="130" rx="8"/>
+  <text class="ink" x="63" y="185">3.7 V Li-ion</text>
+  <text class="small" x="63" y="213">protected cell only</text>
+  <text class="ink" x="192" y="245">+</text>
+  <text class="ink" x="192" y="272">−</text>
+  <line class="wire power" x1="230" y1="240" x2="280" y2="240"/>
+  <rect class="part" x="280" y="222" width="115" height="36" rx="4"/>
+  <text class="ink" x="303" y="246">switch</text>
+  <line class="wire power" x1="395" y1="240" x2="455" y2="240"/>
+  <line class="wire ground" x1="230" y1="270" x2="455" y2="270"/>
+  <rect class="box" x="455" y="150" width="200" height="130" rx="8"/>
+  <text class="ink" x="480" y="182">5 V boost</text>
+  <text class="small" x="474" y="210">VIN  GND  5V</text>
+  <text class="small" x="470" y="247">VIN  ← battery +</text>
+  <text class="small" x="470" y="273">GND ← battery −</text>
+  <line class="wire power" x1="655" y1="195" x2="750" y2="195"/>
+  <line class="wire ground" x1="655" y1="265" x2="750" y2="265"/>
+  <text class="small" x="680" y="184">5V out</text>
+  <rect class="box" x="750" y="150" width="210" height="130" rx="8"/>
+  <text class="ink" x="766" y="183">ESP32-C3</text>
+  <text class="small" x="766" y="209">SuperMini</text>
+  <text class="small" x="766" y="240">5V pin ← boost 5V</text>
+  <text class="small" x="766" y="268">GND ← boost GND</text>
+  <text class="small" x="40" y="311">USB and boost power must not be connected together unless your exact board's power path is verified.</text>
+  <line class="rule" x1="40" y1="333" x2="960" y2="333"/>
+
+  <text class="section" x="40" y="375">2. MPU6050 motion sensor</text>
+  <text class="small" x="40" y="405">Power from the ESP 3V3 pin, not from the boost's 5V output.</text>
+  <rect class="box" x="40" y="430" width="240" height="184" rx="8"/>
+  <text class="ink" x="65" y="460">MPU6050 / GY-521</text>
+  <text class="ink" x="70" y="490">VCC</text>
+  <text class="ink" x="70" y="527">GND + AD0</text>
+  <text class="ink" x="70" y="564">SDA</text>
+  <text class="ink" x="70" y="601">SCL</text>
+  <line class="wire power" x1="280" y1="484" x2="710" y2="484"/>
+  <line class="wire ground" x1="280" y1="521" x2="710" y2="521"/>
+  <line class="wire signal" x1="280" y1="558" x2="710" y2="558"/>
+  <line class="wire signal" x1="280" y1="595" x2="710" y2="595"/>
+  <rect class="box" x="710" y="430" width="250" height="184" rx="8"/>
+  <text class="ink" x="735" y="460">ESP32-C3 pins</text>
+  <text class="ink" x="738" y="490">3V3</text>
+  <text class="ink" x="738" y="527">GND</text>
+  <text class="ink" x="738" y="564">GPIO6 (SDA)</text>
+  <text class="ink" x="738" y="601">GPIO5 (SCL)</text>
+  <text class="small" x="40" y="642">Leave MPU XDA, XCL and INT unconnected.</text>
+  <line class="rule" x1="40" y1="665" x2="960" y2="665"/>
+
+  <text class="section" x="40" y="705">3. Four FSR pressure sensors</text>
+  <text class="small" x="40" y="732">Every FSR has its OWN pair of 10 kΩ resistors. The black dot is the GPIO signal junction.</text>
+  <text class="ink" x="42" y="771">ESP 3V3</text>
+  <line class="wire power" x1="75" y1="793" x2="75" y2="1139"/>
+
+  <text class="small" x="610" y="790">HEEL</text>
+  <line class="wire power" x1="75" y1="815" x2="150" y2="815"/>
+  <rect class="part" x="150" y="797" width="97" height="36" rx="4"/>
+  <text class="small" x="167" y="821">10 kΩ</text>
+  <line class="wire power" x1="247" y1="815" x2="300" y2="815"/>
+  <rect class="part" x="300" y="797" width="78" height="36" rx="4"/>
+  <text class="small" x="320" y="821">FSR</text>
+  <line class="wire signal" x1="378" y1="815" x2="610" y2="815"/>
+  <circle class="node" cx="465" cy="815" r="5"/>
+  <text class="ink" x="625" y="821">ESP GPIO0</text>
+  <line class="wire ground" x1="465" y1="815" x2="465" y2="834"/>
+  <rect class="part" x="447" y="834" width="36" height="35" rx="4"/>
+  <text class="small" x="498" y="858">10 kΩ</text>
+  <line class="wire ground" x1="465" y1="869" x2="465" y2="881"/>
+  <text class="small" x="498" y="886">ESP GND</text>
+
+  <text class="small" x="610" y="898">MIDFOOT / ARCH</text>
+  <line class="wire power" x1="75" y1="923" x2="150" y2="923"/>
+  <rect class="part" x="150" y="905" width="97" height="36" rx="4"/>
+  <text class="small" x="167" y="929">10 kΩ</text>
+  <line class="wire power" x1="247" y1="923" x2="300" y2="923"/>
+  <rect class="part" x="300" y="905" width="78" height="36" rx="4"/>
+  <text class="small" x="320" y="929">FSR</text>
+  <line class="wire signal" x1="378" y1="923" x2="610" y2="923"/>
+  <circle class="node" cx="465" cy="923" r="5"/>
+  <text class="ink" x="625" y="929">ESP GPIO1</text>
+  <line class="wire ground" x1="465" y1="923" x2="465" y2="942"/>
+  <rect class="part" x="447" y="942" width="36" height="35" rx="4"/>
+  <text class="small" x="498" y="966">10 kΩ</text>
+  <line class="wire ground" x1="465" y1="977" x2="465" y2="989"/>
+  <text class="small" x="498" y="994">ESP GND</text>
+
+  <text class="small" x="610" y="1006">MEDIAL FOREFOOT</text>
+  <line class="wire power" x1="75" y1="1031" x2="150" y2="1031"/>
+  <rect class="part" x="150" y="1013" width="97" height="36" rx="4"/>
+  <text class="small" x="167" y="1037">10 kΩ</text>
+  <line class="wire power" x1="247" y1="1031" x2="300" y2="1031"/>
+  <rect class="part" x="300" y="1013" width="78" height="36" rx="4"/>
+  <text class="small" x="320" y="1037">FSR</text>
+  <line class="wire signal" x1="378" y1="1031" x2="610" y2="1031"/>
+  <circle class="node" cx="465" cy="1031" r="5"/>
+  <text class="ink" x="625" y="1037">ESP GPIO3</text>
+  <line class="wire ground" x1="465" y1="1031" x2="465" y2="1050"/>
+  <rect class="part" x="447" y="1050" width="36" height="35" rx="4"/>
+  <text class="small" x="498" y="1074">10 kΩ</text>
+  <line class="wire ground" x1="465" y1="1085" x2="465" y2="1097"/>
+  <text class="small" x="498" y="1102">ESP GND</text>
+
+  <text class="small" x="610" y="1114">LATERAL FOREFOOT</text>
+  <line class="wire power" x1="75" y1="1139" x2="150" y2="1139"/>
+  <rect class="part" x="150" y="1121" width="97" height="36" rx="4"/>
+  <text class="small" x="167" y="1145">10 kΩ</text>
+  <line class="wire power" x1="247" y1="1139" x2="300" y2="1139"/>
+  <rect class="part" x="300" y="1121" width="78" height="36" rx="4"/>
+  <text class="small" x="320" y="1145">FSR</text>
+  <line class="wire signal" x1="378" y1="1139" x2="610" y2="1139"/>
+  <circle class="node" cx="465" cy="1139" r="5"/>
+  <text class="ink" x="625" y="1145">ESP GPIO4</text>
+  <line class="wire ground" x1="465" y1="1139" x2="465" y2="1158"/>
+  <rect class="part" x="447" y="1158" width="36" height="35" rx="4"/>
+  <text class="small" x="498" y="1182">10 kΩ</text>
+  <line class="wire ground" x1="465" y1="1193" x2="465" y2="1205"/>
+  <text class="small" x="498" y="1210">ESP GND</text>
+  <text class="small" x="40" y="1238">All “ESP GND” returns join the same ESP GND. Do not put 5 V on any sensor or GPIO.</text>
+</svg>
