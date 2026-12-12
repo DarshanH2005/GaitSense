@@ -1,5 +1,7 @@
 # Direct-ADC wiring: no ADS1115
 
+See the [complete one-foot circuit diagram](COMPLETE_ONE_FOOT_CIRCUIT.svg) for the battery, boost, MPU6050 and all four FSR circuits together.
+
 This is the current wiring for **one foot**. Build the same circuit a second time for the other foot, using a separate ESP32-C3, MPU6050 and four FSRs. The default PlatformIO `left` and `right` environments use this pin map. Check the **printed pin labels on your own ESP32-C3 SuperMini**; never use a pin's physical position from a different board photograph as the identifier.
 
 ## Start with USB power only

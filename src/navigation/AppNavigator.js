@@ -9,8 +9,8 @@ import { useGait } from '../context/GaitContext';
 import { COLORS } from '../utils/constants';
 
 // Screen Imports
-import DashboardScreen from '../screens/DashboardScreen';
-import LiveViewScreen from '../screens/LiveViewScreen';
+import GlassDashboardScreen from '../screens/GlassDashboardScreen';
+import GlassLiveScreen from '../screens/GlassLiveScreen';
 import HistoryScreen from '../screens/HistoryScreen';
 import AlertsScreen from '../screens/AlertsScreen';
 import ProfileScreen from '../screens/ProfileScreen';
@@ -18,6 +18,7 @@ import ReportScreen from '../screens/ReportScreen';
 import RecordingScreen from '../screens/RecordingScreen';
 import OnboardingNavigator from './OnboardingNavigator';
 import BLEScanScreen from '../screens/BLEScanScreen';
+import GlassTabBar from '../components/GlassTabBar';
 
 const Tab = createBottomTabNavigator();
 const Stack = createStackNavigator();
@@ -52,6 +53,7 @@ function MainTabNavigator() {
   return (
     <Tab.Navigator
       initialRouteName="Dashboard"
+      tabBar={props => <GlassTabBar {...props} />}
       screenOptions={{
         headerShown: false,
         tabBarPosition: 'bottom',
@@ -61,8 +63,8 @@ function MainTabNavigator() {
           backgroundColor: '#FFFFFF',
           borderTopWidth: 1,
           borderTopColor: '#ECEEF9',
-          height: Platform.OS === 'ios' ? 84 : 64,
-          paddingBottom: Platform.OS === 'ios' ? 24 : 8,
+          height: Platform.OS === 'web' ? 84 : Platform.OS === 'ios' ? 84 : 64,
+          paddingBottom: Platform.OS === 'web' ? 18 : Platform.OS === 'ios' ? 24 : 8,
           paddingTop: 6,
         },
         tabBarItemStyle: {
@@ -72,12 +74,14 @@ function MainTabNavigator() {
           fontSize: 11,
           fontWeight: '600',
           marginTop: 2,
+          lineHeight: 14,
+          height: 14,
         },
       }}
     >
       <Tab.Screen
         name="Dashboard"
-        component={DashboardScreen}
+        component={GlassDashboardScreen}
         options={{
           tabBarLabel: 'Dashboard',
           tabBarIcon: ({ color, focused }) => (
@@ -93,7 +97,7 @@ function MainTabNavigator() {
       />
       <Tab.Screen
         name="LiveView"
-        component={LiveViewScreen}
+        component={GlassLiveScreen}
         options={{
           tabBarLabel: 'Live View',
           tabBarIcon: ({ color, focused }) => (
